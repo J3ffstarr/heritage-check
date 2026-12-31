@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odds and Ends Society — Funny website for Sask</title>
+<meta name="description" content="Odds and Ends Society — a funny website for Sask. Weird posts from the internet, shown in random towns in Saskatchewan.">
+<style>
+  :root { --bg:#0f1115; --card:#171b22; --line:#2a2f3a; --amber:#f5b942; --text:#e8e6df; --muted:#9aa3ad; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:720px; margin:0 auto; padding:32px 20px 64px; }
+  .eyebrow { color:var(--amber); text-transform:uppercase; letter-spacing:.14em; font-size:12px; font-weight:700; margin:0 0 12px; }
+  h1 { font-size:clamp(34px,6vw,52px); line-height:1.05; margin:0 0 16px; }
+  .lede { color:var(--muted); font-size:18px; line-height:1.55; margin:0 0 24px; }
+  .hero { width:100%; border-radius:14px; display:block; margin:0 0 24px; }
+  button { background:var(--amber); color:#141414; font-weight:800; font-size:18px; padding:14px 24px; border:0; border-radius:10px; cursor:pointer; }
+  button:hover { filter:brightness(1.08); }
+  .listing { margin-top:24px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; font-size:18px; line-height:1.6; }
+  .listing.hidden { display:none; }
+  .listing img { width:100%; border-radius:10px; display:block; margin-bottom:14px; }
+  .listing .meta { color:var(--muted); font-size:15px; margin:0 0 10px; }
+  .listing .meta strong { color:var(--text); }
+  footer { margin-top:40px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Odds and Ends Society</p>
+  <h1>Funny website for Sask</h1>
+  <p class="lede">A funny website for Sask — not Brass North. Weird posts from the internet, shown in random towns in Saskatchewan, with pictures.</p>
+  <img class="hero" src="img/hero.svg" alt="A Saskatchewan prairie grain elevator at golden hour">
+  <button id="weirdBtn" type="button">Find a funny post</button>
+  <div id="weirdResult" class="listing hidden"></div>
+  <footer>Odds and Ends Society · Sask only · No refunds.</footer>
+</div>
+<script>
+  const SASK_TOWNS = ["Yorkton", "Regina", "Saskatoon", "Moose Jaw", "Prince Albert", "Swift Current", "Martin", "Estavan", "Naicam", "Humboldt", "Watrous", "Lanigan", "Earl Grey", "Kipling", "Grenfell", "Lumsden", "Warman", "Martensville", "North Battleford", "Melfort", "Tisdale", "Porcupine Plain", "Biggar", "Kindersley", "Outlook", "Roseto", "Viborg", "Balcarres", "Kamsack", "Meadow Lake", "Duck Lake", "Shellbrook", "Cudworth", "Hanklin", "Hafford", "Hillsboro", "Lancer", "Wynyard", "Preeceville", "Good Luck"];
+  const FUNNY_POSTS = [
+    "80 bred heifers for sale, must go as I'm relocating north of the Arctic Circle. Priced at $400 each. I work nights, so please call between 11 PM and 5 AM.",
+    "For sale, piece of shit. Doesn't work. 120 bucks, no lowballers — I know what I've got!",
+    "A lady listed 4 sticks that had fallen off her birch tree. $20 — they would make a great display.",
+    "Someone was selling a single pool noodle for $15, which is 5x what they cost new in the store.",
+    "Just put them on the front lawn, no questions asked.",
+    "For sale: a white foot stool for $40, calling it a 'low chair.' Brand new these stools are $20.",
+    "A living room set consisting of a 'three person sofa, a lover's sofa, and a single sofa.'",
+    "Someone was selling a very used hair brush on Marketplace for $10.",
+    "Seventy-five dollars for something Mother Nature provides for free.",
+    "600 empty Zyns for $50!",
+    "MacBook trash can ($450).",
+    "Monkey urinal.",
+    "Pumpkin in bottle ($250).",
+    "Dryer lint… lmao.",
+    "3 Pop Tarts in one wrapper are worth a million dollars.",
+    "Jacked Winnie the Pooh for $45.",
+    "Relocating to Nunavut, I can't bring allavut, so I need to sell mostavut — come and buy sumavut!",
+    "Our junk could be your junk — garage sale.",
+    "Classy crap this way.",
+    "We promise, it's not haunted… yet.",
+    "All proceeds go toward my therapist's new car.",
+    "Bargains so good, they're illegal (in some states).",
+    "Buy my s*** so I can buy some more.",
+    "Everything must go… including my sanity!",
+    "Midlife Crisis Sale.",
+    "My Mom Purged: Hoarder's Paradise Ahead.",
+    "Tried to kill me in my sleep. $75, please.",
+    "A lighter at your neighborhood gas station costs $1.79 — OR $2 for a third of one from a stranger online…",
+    "Nightmare fuel could be yours for $4,000.",
+    "You could invest $10 in a hot glue gun or on an invaluable luxury service.",
+    "$1.5 million, I know what I possess.",
+    "Peak foot model.",
+    "Tactical cat.",
+    "Fuzzy pool ladder.",
+    "Some concrete donkey is missing its tail.",
+    "This is how I discovered the existence of ice cream beans, and now I need 14 of these plants.",
+    "Take home a piece of vintage history (cough, haul this for me).",
+    "The 'looking for free work' tactic is so common.",
+    "Honestly, good for her.",
+    "For when you need a touch of luxury while roughing it on a camping adventure.",
+    "Beauty is in the eye, you know the saying.",
+    "Wishing a joyous Father's Day to the proud dad who receives this.",
+    "You gotta fish it out.",
+    "Engineering at its finest.",
+    "Where's the rest of the gang?",
+    "Yummy.",
+    "Well-loved by many.",
+    "RIP that car.",
+    "Old stick.",
+    "It's so long.",
+    "What a cool bus.",
+    "Need all of them.",
+    "Hey, what?",
+    "You don't say.",
+    "One of a kind.",
+    "Very real, very authentic.",
+    "That is wild.",
+    "Huh…",
+    "What did they do to it?",
+    "Just 😭.",
+    "Nature is beautiful.",
+    "2018 Tesla electric car charger.",
+    "Who wants to go 50/50 with me?",
+    "I beg your pardon?",
+    "Mythical find.",
+    "I joined this sub to share this.",
+    "The Monster Mullet.",
+    "Is this insane enough to post?",
+    "A painfully accurate description.",
+    "Found this gem today.",
+    "Curious if it's $50 for half?",
+    "Someone was careless with the photos they selected from their camera roll.",
+    "I fear 'reusable pad' is an oxymoron.",
+    "This chair is 'in extremely good condition aside from the lower back which my dog dug out. No biggie.'",
+    "A homemade, Play-Doh-filled balloon dumpling squishy.",
+    "A pumpkin for putting a baby inside (???).",
+    "You can experience flight anxiety from the comfort of your own home for only $175."
+  ];
+  const IMAGES = [
+    { src: "img/pile.svg", alt: "A pile of odds and ends" },
+    { src: "img/sign.svg", alt: "A garage sale sign: Our junk could be your junk" },
+    { src: "img/hero.svg", alt: "A Saskatchewan prairie grain elevator at golden hour" }
+  ];
+  document.getElementById("weirdBtn").addEventListener("click", () => {
+    const result = document.getElementById("weirdResult");
+    const town = SASK_TOWNS[Math.floor(Math.random() * SASK_TOWNS.length)];
+    const post = FUNNY_POSTS[Math.floor(Math.random() * FUNNY_POSTS.length)];
+    const img = IMAGES[Math.floor(Math.random() * IMAGES.length)];
+    result.classList.remove("hidden");
+    result.innerHTML = `<img src="${img.src}" alt="${img.alt}">`
+      + `<p class="meta"><strong>Listing</strong> &middot; <strong>Location:</strong> ${town}, SK</p>`
+      + `<p>${post}</p>`;
+  });
+</script>
+</body>
+</html>
