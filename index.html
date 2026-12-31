@@ -170,6 +170,10 @@ footer{padding:28px 0;text-align:center;color:var(--muted);border-top:1px solid 
       <input id="hauntedTruck" type="text" placeholder="A truck you never owned" autocomplete="off">
       <button id="hauntedBtn" type="button" style="margin-top:10px">Start it</button>
       <div id="hauntedResult" class="result hidden"></div></div>
+    <div class="feature"><h3>Weird post</h3>
+      <p class="lede" style="margin:0 0 10px">Find a weird post and post it in a random town in Sask.</p>
+      <button id="weirdBtn" type="button">Find &amp; post one</button>
+      <div id="weirdResult" class="result hidden"></div></div>
   </div>
 </section>
 </main>
@@ -784,6 +788,26 @@ footer{padding:28px 0;text-align:center;color:var(--muted);border-top:1px solid 
     const truck = document.getElementById("hauntedTruck").value.trim();
     result.classList.remove("hidden");
     result.innerHTML = `<strong>It remembers ${truck ? `a ${truck}` : "a truck"} you never owned.</strong> Do not make eye contact on the first start.`;
+  });
+  const SASK_TOWNS = ["Yorkton", "Regina", "Saskatoon", "Moose Jaw", "Prince Albert", "Swift Current", "Martin", "Estavan", "Naicam", "Humboldt", "Watrous", "Lanigan", "Earl Grey", "Kipling", "Grenfell", "Lumsden", "Warman", "Martensville", "North Battleford", "Melfort", "Tisdale", "Porcupine Plain", "Biggar", "Kindersley", "Outlook", "Roseto", "Viborg", "Balcarres", "Kamsack", "Meadow Lake", "Duck Lake", "Shellbrook", "Cudworth", "Hanklin", "Hafford", "Hillsboro", "Lancer", "Wynyard", "Melfort", "Preeceville", "Kisby", "Good Luck"];
+  const WEIRD_POSTS = [
+    "For sale: one (1) slightly haunted fuel injector. Works on Mondays.",
+    "Wanted: a man named Gerry. Must know a guy.",
+    "Free mosquitoes. Pick up only. Bring your own spray.",
+    "Lost: one horizon. Last seen near the grain elevator.",
+    "For sale: a fifth wheel. Pitted, honest, 40,000 LB rated (allegedly).",
+    "Wanted: someone to haul the grain elevator. Bring wheat.",
+    "Free: one (1) kickdown link. Bent, which is the point.",
+    "For sale: one (1) wind. Will blow away your stuff.",
+    "Wanted: a rock. One only. No refunds.",
+    "Free: one (1) horizon. Very flat. No refunds."
+  ];
+  document.getElementById("weirdBtn").addEventListener("click", () => {
+    const result = document.getElementById("weirdResult");
+    const town = SASK_TOWNS[Math.floor(Math.random() * SASK_TOWNS.length)];
+    const post = WEIRD_POSTS[Math.floor(Math.random() * WEIRD_POSTS.length)];
+    result.classList.remove("hidden");
+    result.innerHTML = `<strong>📍 ${town}, SK</strong> — ${post}`;
   });
   [["discName1", "discBtn"], ["discName2", "discBtn"], ["discPrice", "discBtn"], ["mosqArea", "mosqBtn"], ["horizonArea", "horizonBtn"], ["marryName1", "marryBtn"], ["marryName2", "marryBtn"], ["windItem", "windBtn"], ["gerryHours", "gerryBtn"], ["gerrySqueaks", "gerryBtn"], ["kitName1", "kitBtn"], ["kitName2", "kitBtn"], ["grainLoad", "grainBtn"], ["hauntedTruck", "hauntedBtn"]].forEach(([inputId, btnId]) => {
     document.getElementById(inputId).addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById(btnId).click(); });
