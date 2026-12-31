@@ -3,21 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Odds and Ends Society — Weird post</title>
-<meta name="description" content="Odds and Ends Society — Weird post. A weird post found on the internet, posted in a random town in Sask.">
+<title>Odds and Ends Society — Listings</title>
+<meta name="description" content="Odds and Ends Society — weird posts from the internet, shown as listings in random towns in Sask.">
 <style>
   :root { --bg:#0f1115; --card:#171b22; --line:#2a2f3a; --amber:#f5b942; --text:#e8e6df; --muted:#9aa3ad; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  .wrap { max-width:720px; margin:0 auto; padding:32px 20px 64px; }
   .eyebrow { color:var(--amber); text-transform:uppercase; letter-spacing:.14em; font-size:12px; font-weight:700; margin:0 0 12px; }
   h1 { font-size:clamp(34px,6vw,52px); line-height:1.05; margin:0 0 16px; }
   .lede { color:var(--muted); font-size:18px; line-height:1.55; margin:0 0 24px; }
+  .hero { width:100%; border-radius:14px; display:block; margin:0 0 24px; }
   button { background:var(--amber); color:#141414; font-weight:800; font-size:18px; padding:14px 24px; border:0; border-radius:10px; cursor:pointer; }
   button:hover { filter:brightness(1.08); }
-  .result { margin-top:24px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; font-size:18px; line-height:1.6; }
-  .result.hidden { display:none; }
-  .result img { width:100%; border-radius:10px; display:block; margin-bottom:14px; }
+  .listing { margin-top:24px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; font-size:18px; line-height:1.6; }
+  .listing.hidden { display:none; }
+  .listing img { width:100%; border-radius:10px; display:block; margin-bottom:14px; }
+  .listing .meta { color:var(--muted); font-size:15px; margin:0 0 10px; }
+  .listing .meta strong { color:var(--text); }
   footer { margin-top:40px; color:var(--muted); font-size:14px; }
   footer a { color:var(--amber); }
 </style>
@@ -25,14 +28,15 @@
 <body>
 <div class="wrap">
   <p class="eyebrow">Odds and Ends Society</p>
-  <h1>Weird post</h1>
-  <p class="lede">Just one weird post, found on the internet, shown as a listing in a random town in Sask. With pictures.</p>
-  <button id="weirdBtn" type="button">Find a weird post</button>
-  <div id="weirdResult" class="result hidden"></div>
+  <h1>Listings</h1>
+  <p class="lede">Weird posts from the internet, shown as listings in random towns in Sask. With pictures.</p>
+  <img class="hero" src="img/hero.svg" alt="A Saskatchewan prairie grain elevator at golden hour">
+  <button id="weirdBtn" type="button">Find a listing</button>
+  <div id="weirdResult" class="listing hidden"></div>
   <footer>Odds and Ends Society · No refunds. · <a href="check.html">Heritage Check</a></footer>
 </div>
 <script>
-  const SASK_TOWNS = ["Yorkton", "Regina", "Saskatoon", "Moose Jaw", "Prince Albert", "Swift Current", "Martin", "Estavan", "Naicam", "Humboldt", "Watrous", "Lanigan", "Earl Grey", "Kipling", "Grenfell", "Lumsden", "Warman", "Martensville", "North Battleford", "Melfort", "Tisdale", "Porcupine Plain", "Biggar", "Kindersley", "Outlook", "Roseto", "Viborg", "Balcarres", "Kamsack", "Meadow Lake", "Duck Lake", "Shellbrook", "Cudworth", "Hanklin", "Hafford", "Hillsboro", "Lancer", "Wynyard", "Preeceville", "Kisby", "Good Luck"];
+  const SASK_TOWNS = ["Yorkton", "Regina", "Saskatoon", "Moose Jaw", "Prince Albert", "Swift Current", "Martin", "Estavan", "Naicam", "Humboldt", "Watrous", "Lanigan", "Earl Grey", "Kipling", "Grenfell", "Lumsden", "Warman", "Martensville", "North Battleford", "Melfort", "Tisdale", "Porcupine Plain", "Biggar", "Kindersley", "Outlook", "Roseto", "Viborg", "Balcarres", "Kamsack", "Meadow Lake", "Duck Lake", "Shellbrook", "Cudworth", "Hanklin", "Hafford", "Hillsboro", "Lancer", "Wynyard", "Preeceville", "Good Luck"];
   const WEIRD_POSTS = [
     "80 bred heifers for sale, must go as I'm relocating north of the Arctic Circle. Priced at $400 each. I work nights, so please call between 11 PM and 5 AM.",
     "For sale, piece of shit. Doesn't work. 120 bucks, no lowballers — I know what I've got!",
@@ -123,7 +127,9 @@
     const post = WEIRD_POSTS[Math.floor(Math.random() * WEIRD_POSTS.length)];
     const img = IMAGES[Math.floor(Math.random() * IMAGES.length)];
     result.classList.remove("hidden");
-    result.innerHTML = `<img src="${img.src}" alt="${img.alt}">` + `<p><strong>Listing</strong> &middot; <strong>Location: ${town}, SK</strong></p><p>${post}</p>`;
+    result.innerHTML = `<img src="${img.src}" alt="${img.alt}">`
+      + `<p class="meta"><strong>Listing</strong> &middot; <strong>Location:</strong> ${town}, SK</p>`
+      + `<p>${post}</p>`;
   });
 </script>
 </body>
