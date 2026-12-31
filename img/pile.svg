@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="A pile of odds and ends">
+  <rect width="800" height="500" fill="#e8d9b8"/>
+  <g stroke="#6b4a2a" stroke-width="4" fill="none">
+    <path d="M120 360 L200 300 L300 360"/>
+    <path d="M200 300 L280 250 L380 320"/>
+    <path d="M280 250 L400 230 L480 310"/>
+    <path d="M120 360 L300 420 L480 310"/>
+    <path d="M300 420 L520 430 L640 350"/>
+    <path d="M480 310 L520 430"/>
+    <path d="M520 430 L680 420 L740 350"/>
+    <path d="M380 320 L520 430"/>
+  </g>
+  <g fill="#6b4a2a">
+    <rect x="120" y="360" width="70" height="18" rx="4"/>
+    <rect x="200" y="300" width="70" height="18" rx="4"/>
+    <rect x="280" y="250" width="70" height="18" rx="4"/>
+    <rect x="380" y="320" width="70" height="18" rx="4"/>
+    <rect x="480" y="310" width="70" height="18" rx="4"/>
+    <rect x="520" y="430" width="70" height="18" rx="4"/>
+    <rect x="640" y="350" width="70" height="18" rx="4"/>
+  </g>
+  <circle cx="180" cy="280" r="28" fill="#f5b942" stroke="#6b4a2a" stroke-width="4"/>
+  <circle cx="420" cy="180" r="34" fill="#b45a3c" stroke="#6b4a2a" stroke-width="4"/>
+  <circle cx="600" cy="230" r="24" fill="#7a9c59" stroke="#6b4a2a" stroke-width="4"/>
+  <text x="400" y="120" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#6b4a2a">Odds &amp; Ends</text>
+  <text x="400" y="480" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#6b4a2a">No refunds.</text>
+</svg>
