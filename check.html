@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odds and Ends Society — Heritage Check</title>
+<meta name="description" content="Honest truck parts, real photos, and a Saskatchewan heritage checker.">
+<style>
+:root{--bg:#17140f;--panel:#221d15;--card:#2b251b;--line:#4a4030;--text:#f3ead9;--muted:#b8a98d;--accent:#e6b84f;--rust:#b4502c;--green:#7aa05a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,serif;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{padding:64px 0 40px;background:radial-gradient(ellipse at 50% -20%,#4a3a22 0,#17140f 60%);text-align:center;border-bottom:1px solid var(--line)}
+.eyebrow{letter-spacing:.25em;font-size:12px;color:var(--accent);text-transform:uppercase}
+h1{font-size:clamp(42px,8vw,76px);line-height:1;margin:.2em 0 .3em;font-family:Georgia,serif}
+.sub{color:var(--muted);max-width:640px;margin:0 auto;font-size:18px}
+.hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#332b1e;color:var(--text);border-radius:8px;padding:10px 16px}
+button:hover{border-color:var(--accent)}button.active{background:var(--accent);color:#1a140a;font-weight:bold}
+input{font:inherit;background:#14110b;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px 12px;width:100%}
+section{padding:48px 0}
+h2{font-size:32px;margin:0 0 8px}.lede{color:var(--muted);margin:0 0 24px}
+.toolbar{display:flex;gap:16px;flex-wrap:wrap;align-items:end;justify-content:space-between}
+#nav{display:flex;gap:8px;flex-wrap:wrap}
+.search-wrap{flex:1;min-width:240px;display:grid;gap:6px;font-size:13px;color:var(--muted)}
+#resultCount{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.part{position:relative}.part svg{display:none}.part img.photo{display:block;width:100%;height:180px;object-fit:cover}
+.part span{position:absolute;top:10px;right:10px;background:var(--rust);color:#fff;padding:4px 9px;border-radius:20px;font-size:12px}
+.part span.tag-rock{background:var(--green)}
+.card-body{padding:16px}.card-body h3{margin:0 0 8px;font-size:19px}.note{color:var(--muted);font-size:14px;min-height:66px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font-weight:bold;font-size:18px}.add{background:var(--accent);color:#1a140a;border:0;font-weight:bold}
+.empty{border:1px dashed var(--line);padding:28px;border-radius:12px;text-align:center;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
+.panel+.panel{margin-top:22px}
+.quiz-q{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.quiz-q label{display:block;margin-top:6px}.quiz-q input{width:auto}
+.muted{color:var(--muted)}.hidden{display:none!important}
+.meter{height:12px;background:#14110b;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0}
+.meter-fill{height:100%;background:linear-gradient(90deg,var(--rust),var(--accent))}
+.heritage-detail{margin:4px 0;color:var(--muted);font-size:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-row.single{grid-template-columns:1fr}
+.result{border:1px solid var(--accent);border-radius:10px;padding:14px;margin-top:16px;background:#1d1810}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.feature{border:1px solid var(--line);border-radius:12px;padding:16px;background:#1d1810}
+.feature h3{margin:0 0 10px;font-size:18px}.feature .result{margin-top:12px}
+footer{padding:28px 0;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+#cartBtn{position:fixed;top:16px;right:16px;z-index:40;background:var(--rust);border-color:var(--rust)}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.25s;z-index:50}
+#overlay.show{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,92vw);background:var(--panel);border-left:1px solid var(--line);transform:translateX(105%);transition:.3s;z-index:60;padding:20px;display:flex;flex-direction:column}
+#drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
+.cart-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;gap:6px;align-items:center}.qty button{padding:4px 10px}
+.drawer-foot{display:flex;justify-content:space-between;margin:16px 0}
+#checkoutBtn{background:var(--accent);color:#1a140a;font-weight:bold;width:100%}
+#receipt{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,92vw);background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:24px;z-index:80}
+.receipt-line{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--accent);color:#1a140a;font-weight:bold;padding:10px 18px;border-radius:8px;opacity:0;transition:.25s;z-index:90}
+#toast.show{opacity:1}
+@media(max-width:700px){.form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Heritage Check &middot; Saskatchewan &middot; As-is</p>
+    <h1>Odds and Ends Society</h1>
+    <p class="sub">Real photos, honest notes, and parts that may or may not fit your truck. The rock, however, is genuine.</p>
+    <div class="hero-actions">
+      <button id="scrollParts" type="button">Browse the pile</button>
+      <button id="scrollQuiz" type="button">Truck quiz</button>
+      <button id="heritageBtn" type="button">Heritage checker</button>
+      <button id="unhingedBtn" type="button">Unhinged features</button>
+    </div>
+  </div>
+</header>
+
+<button id="cartBtn" type="button">Pile (<span id="cartCount">0</span>)</button>
+
+<main>
+<section class="wrap" id="shop">
+  <h2>The pile</h2>
+  <p class="lede">Every part has a photo that actually shows the part. Filter, search, and add what you want.</p>
+  <div class="toolbar">
+    <nav id="nav" aria-label="Categories">
+      <button type="button" data-filter="all" class="active">All the pile</button>
+      <button type="button" data-filter="engine">Engine &amp; fuel</button>
+      <button type="button" data-filter="brakes">Brakes &amp; steering</button>
+      <button type="button" data-filter="body">Body &amp; plow</button>
+      <button type="button" data-filter="drive">Drive line</button>
+      <button type="button" data-filter="junk">The junk pile</button>
+    </nav>
+    <label class="search-wrap"><span>Search the pile</span><input id="search" type="search" placeholder="Try &quot;rock&quot;, &quot;wheat&quot;, or &quot;Gerry&quot;" autocomplete="off"></label>
+  </div>
+  <p id="resultCount"></p>
+  <div id="products" class="grid"></div>
+</section>
+
+<section class="wrap panel" id="quiz">
+  <h2>Truck diagnosis quiz</h2>
+  <p class="lede">Four questions. One verdict. Do not tell Gerry.</p>
+  <div id="quizGrid"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button id="quizBtn" type="button">Quiz me</button>
+    <button id="runQuiz" type="button">Get my verdict</button>
+    <button id="resetQuiz" type="button">Reset</button>
+  </div>
+  <div id="quizResult" class="result hidden"></div>
+</section>
+
+<section class="wrap panel" id="heritage">
+  <h2>Heritage checker</h2>
+  <p class="lede">Two names and a place. Find out if they are related — and how flat the land is.</p>
+  <div class="form-row">
+    <label>First person<input id="heritageName1" type="text" placeholder="e.g. Ken" autocomplete="off"></label>
+    <label>Second person<input id="heritageName2" type="text" placeholder="e.g. Gerry" autocomplete="off"></label>
+  </div>
+  <label style="display:block;margin-top:12px">Area (optional)<input id="heritageArea" type="text" placeholder="e.g. Yorkton, SK" autocomplete="off"></label>
+  <div style="display:flex;gap:10px;margin-top:14px">
+    <button id="runHeritage" type="button">Check relatedness</button>
+    <button id="resetHeritage" type="button">Reset</button>
+  </div>
+  <div id="heritageResult" class="result hidden"></div>
+</section>
+
+<section class="wrap panel" id="unhinged">
+  <h2>Unhinged features</h2>
+  <p class="lede">Small buttons. Big opinions. All powered by wheat.</p>
+  <div class="feature-grid">
+    <div class="feature"><h3>Relatedness discount</h3>
+      <div class="form-row"><input id="discName1" type="text" placeholder="Name one" autocomplete="off"><input id="discName2" type="text" placeholder="Name two" autocomplete="off"></div>
+      <label style="display:block;margin-top:10px">Price<input id="discPrice" type="text" placeholder="$100.00" autocomplete="off"></label>
+      <button id="discBtn" type="button" style="margin-top:10px">Discount me</button>
+      <div id="discResult" class="result hidden"></div></div>
+    <div class="feature"><h3>Free mosquitoes</h3>
+      <input id="mosqArea" type="text" placeholder="Where did you spray?" autocomplete="off">
+      <button id="mosqBtn" type="button" style="margin-top:10px">Count them</button>
+      <div id="mosqResult" class="result hidden"></div></div>
+    <div class="feature"><h3>Can you see the horizon?</h3>
+      <input id="horizonArea" type="text" placeholder="Your area" autocomplete="off">
+      <button id="horizonBtn" type="button" style="margin-top:10px">Check the land</button>
+      <div id="horizonResult" class="result hidden"></div></div>
+    <div class="feature"><h3>Marriage certificate</h3>
+      <div class="form-row"><input id="marryName1" type="text" placeholder="Name one" autocomplete="off"><input id="marryName2" type="text" placeholder="Name two" autocomplete="off"></div>
+      <button id="marryBtn" type="button" style="margin-top:10px">Marry them</button>
+      <div id="marryResult" class="result hidden"></div></div>
+    <div class="feature"><h3>Prairie wind</h3>
+      <input id="windItem" type="text" placeholder="What did the wind take?" autocomplete="off">
+      <button id="windBtn" type="button" style="margin-top:10px">Blow it away</button>
+      <div id="windResult" class="result hidden"></div></div>
+    <div class="feature"><h3>Gerry&rsquo;s bill</h3>
+      <div class="form-row"><label>Hours<input id="gerryHours" type="number" min="0" autocomplete="off"></label><label>Squeaks<input id="gerrySqueaks" type="number" min="0" autocomplete="off"></label></div>
+      <button id="gerryBtn" type="button" style="margin-top:10px">Calculate</button>
+      <div id="gerryResult" class="result hidden"></div></div>
+    <div class="feature"><h3>Relatedness kit</h3>
+      <div class="form-row"><input id="kitName1" type="text" placeholder="Name one" autocomplete="off"><input id="kitName2" type="text" placeholder="Name two" autocomplete="off"></div>
+      <button id="kitBtn" type="button" style="margin-top:10px">Do I need the kit?</button>
+      <div id="kitResult" class="result hidden"></div></div>
+    <div class="feature"><h3>Grain elevator</h3>
+      <input id="grainLoad" type="text" placeholder="What did it haul?" autocomplete="off">
+      <button id="grainBtn" type="button" style="margin-top:10px">Haul it</button>
+      <div id="grainResult" class="result hidden"></div></div>
+    <div class="feature"><h3>Snowblower origin</h3>
+      <button id="snowBtn" type="button">Reveal the three</button>
+      <div id="snowResult" class="result hidden"></div></div>
+    <div class="feature"><h3>Haunted injector</h3>
+      <input id="hauntedTruck" type="text" placeholder="A truck you never owned" autocomplete="off">
+      <button id="hauntedBtn" type="button" style="margin-top:10px">Start it</button>
+      <div id="hauntedResult" class="result hidden"></div></div>
+    <div class="feature"><h3>Weird post</h3>
+      <p class="lede" style="margin:0 0 10px">Find a weird post and post it in a random town in Sask.</p>
+      <button id="weirdBtn" type="button">Find &amp; post one</button>
+      <div id="weirdResult" class="result hidden"></div></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Odds and Ends Society &middot; No refunds. No guarantees. One rock.</div></footer>
+
+<div id="overlay"></div>
+<aside id="drawer" aria-label="Cart">
+  <div class="drawer-head"><h2>Your pile</h2><button id="closeCart" type="button" aria-label="Close cart">&times;</button></div>
+  <div id="cartBody"></div>
+  <div class="drawer-foot"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+  <button id="checkoutBtn" type="button">Checkout</button>
+</aside>
+
+<div id="receipt" class="hidden" role="dialog" aria-label="Receipt">
+  <h3>Receipt</h3>
+  <p class="muted" id="receiptMeta"></p>
+  <div id="receiptLines"></div>
+  <div style="display:flex;justify-content:space-between;margin-top:12px"><span>Total</span><strong id="receiptTotal">$0.00</strong></div>
+  <button id="receiptClose" type="button" style="margin-top:14px;width:100%">Done</button>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+
+  const PRODUCTS = [
+    {
+      id: "manifold", name: "Intake Manifold — Gravel-Cured", price: 149.99, cat: "engine", tag: "One of one",
+      note: "Pulled from a grain elevator that was also, briefly, a truck. We have not tested it on anything with a fuel line.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Intake manifold"><rect x="20" y="40" width="160" height="62" rx="6" fill="#8d9294"/><rect x="34" y="22" width="34" height="22" rx="4" fill="#6b7072"/><rect x="132" y="22" width="34" height="22" rx="4" fill="#6b7072"/><rect x="56" y="102" width="20" height="24" fill="#6b7072"/><rect x="124" y="102" width="20" height="24" fill="#6b7072"/><circle cx="100" cy="71" r="19" fill="#565b5d"/><circle cx="100" cy="71" r="8" fill="#c9ced0"/></svg>'
+    },
+    {
+      id: "gasket", name: "Head Gasket — Saskatoon Seed-Infused", price: 89.00, cat: "engine", tag: "As-is",
+      note: "Three seeds included. If any sprout, the warranty becomes a gardening question.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Head gasket"><rect x="18" y="40" width="164" height="62" rx="4" fill="#d8cdb4"/><path d="M22 70c14-26 28 26 42 0s28 26 42 0 28-26 42 0 22 20 22 20" fill="none" stroke="#7a5b3a" stroke-width="5"/><circle cx="100" cy="104" r="9" fill="#e6b84f"/></svg>'
+    },
+    {
+      id: "carb", name: "Carburetor — Reassembled From Three", price: 310.00, cat: "engine", tag: "Final",
+      note: "We are not going to say which three. One of them was a snowblower. That is a feature.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Carburetor"><rect x="60" y="18" width="80" height="34" rx="6" fill="#9aa0a2"/><rect x="74" y="52" width="52" height="56" rx="4" fill="#7b8082"/><circle cx="84" cy="70" r="7" fill="#d8cdb4"/><circle cx="116" cy="70" r="7" fill="#d8cdb4"/><rect x="88" y="108" width="24" height="18" fill="#565b5d"/></svg>'
+    },
+    {
+      id: "injector", name: "Fuel Injector — Slightly Haunted", price: 22.75, cat: "engine", tag: "Unknown",
+      note: "It remembers a truck you never owned. Do not make eye contact during the first start.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Fuel injector"><rect x="72" y="30" width="56" height="70" rx="10" fill="#8d9294"/><rect x="86" y="18" width="28" height="16" rx="4" fill="#565b5d"/><path d="M100 34v-18" stroke="#565b5d" stroke-width="6"/><path d="M100 16 84 6M100 16l16-10" stroke="#565b5d" stroke-width="5"/><circle cx="100" cy="74" r="10" fill="#c9ced0"/></svg>'
+    },
+    {
+      id: "brakeline", name: "Brake Line — Painted Yellow For Visibility", price: 34.25, cat: "brakes", tag: "One of one",
+      note: "Visible from Saskatoon on a clear day. Possibly from Meadow Lake.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Brake line"><path d="M18 104c30-60 60 40 92-6s62 26 76-24" fill="none" stroke="#e6b84f" stroke-width="9" stroke-linecap="round"/><circle cx="164" cy="66" r="26" fill="#b4502c"/><circle cx="164" cy="66" r="12" fill="#2a2117"/></svg>'
+    },
+    {
+      id: "steering", name: "Steering Box — Hand-Filed by a Man Named Gerry", price: 260.00, cat: "brakes", tag: "One of one",
+      note: "Gerry is no longer available for comment. The box is excellent.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Steering box"><polygon points="40,104 96,40 150,60 118,122" fill="#8d9294"/><circle cx="96" cy="72" r="16" fill="#565b5d"/><circle cx="96" cy="72" r="6" fill="#c9ced0"/><circle cx="60" cy="104" r="5" fill="#e6b84f"/><circle cx="132" cy="100" r="5" fill="#e6b84f"/></svg>'
+    },
+    {
+      id: "plow", name: "Plow Mount — Hand-Carved, One of One", price: 210.00, cat: "body", tag: "One of one",
+      note: "Carved from a fence post. The fence post was load-bearing. We took that risk.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Plow mount"><polygon points="30,96 100,30 170,52 128,118" fill="#9b7b54"/><polygon points="60,104 100,62 140,74 110,122" fill="#7a5b3a"/><circle cx="82" cy="100" r="5" fill="#e6b84f"/><circle cx="128" cy="92" r="5" fill="#e6b84f"/></svg>'
+    },
+    {
+      id: "wiper", name: "Windshield Wiper — Spring-Loaded With Optimism", price: 18.00, cat: "body", tag: "As-is",
+      note: "Clears the windshield in winter, which is to say it does not, but with confidence.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Windshield wiper"><path d="M30 110 L110 40" stroke="#8d9294" stroke-width="8" stroke-linecap="round"/><path d="M104 44 L150 74 L140 96 L96 62 Z" fill="#b4502c"/><circle cx="112" cy="34" r="10" fill="#e6b84f"/></svg>'
+    },
+    {
+      id: "hubcap", name: "Hubcap — Engraved With a Phone Number That Rings in 1998", price: 12.50, cat: "body", tag: "One of one",
+      note: "The number is real. The era is not. We have been told this matters.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Hubcap"><circle cx="100" cy="70" r="52" fill="#9aa0a2"/><circle cx="100" cy="70" r="38" fill="#6b7072"/><circle cx="100" cy="70" r="16" fill="#3b3630"/><path d="M100 32v14M100 94v14M62 70h14M124 70h14M74 44l10 10M116 86l10 10M126 44l-10 10M84 86l-10 10" stroke="#d8cdb4" stroke-width="4"/></svg>'
+    },
+    {
+      id: "oilpan", name: "Oil Pan — Bear-Proof (Allegedly)", price: 75.50, cat: "junk", tag: "As-is",
+      note: "Tested against one bear. The bear was not consulted and has declined to comment.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Oil pan"><path d="M40 70h120l-18 44H58Z" fill="#8d9294"/><ellipse cx="100" cy="70" rx="60" ry="18" fill="#b4502c"/><path d="M70 56c10-14 50-14 60 0" fill="none" stroke="#e6b84f" stroke-width="5"/></svg>'
+    },
+    {
+      id: "hose", name: "Radiator Hose — Frozen Solid (Seasonal)", price: 45.00, cat: "junk", tag: "Seasonal",
+      note: "Currently thawing. Thawing is not a condition we guarantee.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Radiator hose"><path d="M30 90q20-40 40 0t40 0 40 0 40 0" fill="none" stroke="#b9a98c" stroke-width="16" stroke-linecap="round"/><path d="M30 90q20-40 40 0t40 0 40 0 40 0 40 0" fill="none" stroke="#f2e6cf" stroke-width="4" stroke-linecap="round"/></svg>'
+    },
+    {
+      id: "preventer", name: "Preventer — 12-Valve, Rebuilt by a Guy Who Knows a Guy", price: 1250.00, cat: "engine", tag: "Rebuilt",
+      note: "It is a preventer. It erases air problems and also a few memories. The guy who rebuilt it is not taking questions.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Air preventer"><rect x="70" y="40" width="60" height="64" rx="10" fill="#8d9294"/><rect x="84" y="24" width="32" height="18" rx="4" fill="#565b5d"/><path d="M70 62h-24M130 62h24M70 92h-24M130 92h24" stroke="#565b5d" stroke-width="6"/><circle cx="100" cy="72" r="14" fill="#c9ced0"/></svg>'
+    },
+    {
+      id: "airdryer", name: "Air Dryer — Saturated, Smells Like a Garage", price: 180.00, cat: "engine", tag: "Saturated",
+      note: "It dries the air and keeps the smell. Drain valve opens upward, like it wants to be noticed.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Air dryer"><rect x="60" y="26" width="80" height="40" rx="8" fill="#9aa0a2"/><rect x="70" y="66" width="60" height="48" rx="8" fill="#7b8082"/><path d="M100 26v-14M100 114v14" stroke="#565b5d" stroke-width="6"/><path d="M60 58h-20M140 58h20" stroke="#565b5d" stroke-width="5"/><circle cx="100" cy="90" r="10" fill="#e6b84f"/></svg>'
+    },
+    {
+      id: "volute", name: "Volute — Cast, Slightly Ominous", price: 210.00, cat: "engine", tag: "Cast",
+      note: "The spinning part of the turbo that spins things. It has been in a truck and also in a shed. We have stopped asking which.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Turbo volute"><circle cx="100" cy="72" r="46" fill="none" stroke="#9aa0a2" stroke-width="16"/><path d="M100 26a46 46 0 0 1 40 26" fill="none" stroke="#e6b84f" stroke-width="6"/><circle cx="100" cy="72" r="14" fill="#565b5d"/><path d="M146 72h24" stroke="#565b5d" stroke-width="6"/></svg>'
+    },
+    {
+      id: "spreadbrake", name: "Spread Brake Chamber — One Side Sealed, Comedy Unlimited", price: 160.00, cat: "brakes", tag: "One side",
+      note: "Pushes one way with confidence and not the other. Do not test this on a public road.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Spread brake chamber"><rect x="30" y="40" width="46" height="60" rx="6" fill="#8d9294"/><rect x="124" y="40" width="46" height="60" rx="6" fill="#8d9294"/><rect x="76" y="56" width="48" height="28" fill="#565b5d"/><path d="M53 100v24M147 100v24" stroke="#b4502c" stroke-width="6"/><circle cx="53" cy="126" r="8" fill="#e6b84f"/><circle cx="147" cy="126" r="8" fill="#e6b84f"/></svg>'
+    },
+    {
+      id: "kickdown", name: "Kickdown Link — Bent, Which Is the Point", price: 70.00, cat: "drive", tag: "Bent",
+      note: "It tells the transmission to downshift. Ours tells it a story. Either way the truck goes down a gear.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Kickdown link"><path d="M30 100 L110 40 L170 70" stroke="#9aa0a2" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="110" cy="40" r="12" fill="#e6b84f"/><circle cx="170" cy="70" r="10" fill="#565b5d"/><path d="M40 112 L120 52" stroke="#b4502c" stroke-width="4"/></svg>'
+    },
+    {
+      id: "torquetube", name: "Torque Tube — Rust Through, Still Attached", price: 130.00, cat: "drive", tag: "Attached",
+      note: "A steel tube that used to turn the driveshaft. Now it turns the lights on when you walk past.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Torque tube"><path d="M20 84h80l36-30 44 22" fill="none" stroke="#8d9294" stroke-width="18" stroke-linecap="round"/><path d="M20 84h80l36-30 44 22" fill="none" stroke="#c9ced0" stroke-width="5" stroke-linecap="round"/><circle cx="190" cy="76" r="10" fill="#b4502c"/></svg>'
+    },
+    {
+      id: "fifthwheel", name: "Fifth Wheel — Pitted, Honest, 40,000 LB Rated (Allegedly)", price: 640.00, cat: "drive", tag: "Allegedly",
+      note: "It holds a truck. It also holds a grudge. Clean it before you trust it with a load.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Fifth wheel"><polygon points="40,60 160,60 136,104 64,104" fill="#8d9294"/><polygon points="70,74 130,74 118,96 82,96" fill="#565b5d"/><circle cx="100" cy="85" r="8" fill="#e6b84f"/><path d="M64 104v24M136 104v24" stroke="#b4502c" stroke-width="6"/></svg>'
+    },
+    {
+      id: "mudflap", name: "Mud Flap — Cut to Fit a Truck You Don't Have", price: 25.00, cat: "body", tag: "Cut to fit",
+      note: "Stops spray from hitting the truck behind you. Also stops spray from hitting you, if you are behind it.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Mud flap"><rect x="60" y="40" width="80" height="70" rx="4" fill="#9b7b54"/><rect x="70" y="110" width="60" height="14" fill="#565b5d"/><path d="M70 54h60M70 70h60M70 86h60" stroke="#7a5b3a" stroke-width="4"/></svg>'
+    },
+    {
+      id: "blockheater", name: "Block Heater Cord — Too Short to Reach the Block", price: 15.00, cat: "engine", tag: "Too short",
+      note: "It heats the block. The block is at the other end of the truck. Still a bargain.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Block heater cord"><path d="M36 96c24-44 44 44 68 0s44-44 68 0" fill="none" stroke="#b9a98c" stroke-width="10" stroke-linecap="round"/><rect x="18" y="84" width="24" height="24" rx="3" fill="#565b5d"/><rect x="158" y="84" width="24" height="24" rx="3" fill="#565b5d"/><circle cx="100" cy="70" r="8" fill="#e6b84f"/></svg>'
+    },
+    {
+      id: "wintertire", name: "Winter Tire — Studded, Regret Free, 35/12.50R22.5", price: 420.00, cat: "body", tag: "Regret free",
+      note: "Grip in snow, grip on ice, and a quiet argument with your insurance. We do not get involved in the argument.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Studded winter tire"><circle cx="100" cy="72" r="48" fill="#3b3630"/><circle cx="100" cy="72" r="34" fill="#1b1815"/><path d="M62 72h76M100 34v76" stroke="#6b6459" stroke-width="6"/><circle cx="100" cy="72" r="10" fill="#e6b84f"/><path d="M70 42l12 12M130 42l-12 12M70 102l12-12M130 102l-12-12" stroke="#b4502c" stroke-width="5"/></svg>'
+    },
+    {
+      id: "fanbelt", name: "Fan Belt — Runs on Wheat", price: 48.00, cat: "engine", tag: "Wheat-powered",
+      note: "It runs on wheat. It runs on wheat, and it runs. That is the whole joke.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Fan belt"><ellipse cx="100" cy="70" rx="64" ry="42" fill="none" stroke="#b9a98c" stroke-width="10"/><circle cx="100" cy="70" r="16" fill="#565b5d"/><path d="M100 28v-10M100 112v-10" stroke="#b9a98c" stroke-width="6"/></svg>'
+    },
+    {
+      id: "grille", name: "Grille — All Wheat, No Gaps", price: 95.00, cat: "body", tag: "Wheat, all wheat",
+      note: "It is all wheat. The truck behind it can see the wheat. The truck behind that can also see the wheat.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Grille"><rect x="30" y="30" width="140" height="80" rx="8" fill="#565b5d"/><path d="M30 55h140M30 80h140M80 30v80M130 30v80" stroke="#e6b84f" stroke-width="6"/><rect x="50" y="50" width="20" height="20" fill="#b4502c"/></svg>'
+    },
+    {
+      id: "sparkplug", name: "Spark Plug — Runs on Wheat, Spark, and Sheer Saskatchewan Grit", price: 22.00, cat: "engine", tag: "Grit",
+      note: "It runs on wheat, spark, and sheer Saskatchewan grit. It has not run yet, but it is ready.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Spark plug"><rect x="84" y="30" width="32" height="34" rx="6" fill="#9aa0a2"/><path d="M92 64h16M84 74h32" stroke="#565b5d" stroke-width="6"/><path d="M100 74v30" stroke="#b9a98c" stroke-width="6"/><path d="M92 104l8 14h-16z" fill="#b4502c"/></svg>'
+    },
+    {
+      id: "exhaust", name: "Exhaust — Sorry. It Says Sorry For Everything.", price: 310.00, cat: "engine", tag: "Sorry",
+      note: "It says sorry for the noise. It says sorry for the smell. It says sorry for being an exhaust.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Exhaust pipe"><path d="M20 84h70l28-24l28 24h34" fill="none" stroke="#8d9294" stroke-width="16" stroke-linecap="round"/><circle cx="20" cy="84" r="9" fill="#565b5d"/></svg>'
+    },
+    {
+      id: "airfilter", name: "Air Filter — Alberta Air Only", price: 64.00, cat: "engine", tag: "Alberta air",
+      note: "If your looking for quality check alberta. This filter only lets Alberta air in. Saskatchewan air is turned away.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="Air filter"><rect x="50" y="40" width="100" height="60" rx="6" fill="#9aa0a2"/><path d="M50 62h100M50 82h100" stroke="#565b5d" stroke-width="5"/><circle cx="100" cy="26" r="8" fill="#e6b84f"/><path d="M100 34v-8" stroke="#e6b84f" stroke-width="5"/></svg>'
+    },
+    {
+      id: "rock", name: "Bolt — Genuine Granite (One Size Fits Nothing)", price: 3.00, cat: "junk", tag: "It is a rock",
+      note: "It is a rock. It is a very good rock. It will not fit anything.",
+      svg: '<svg viewBox="0 0 200 140" role="img" aria-label="A rock that is also a bolt"><polygon points="56,96 74,52 124,38 162,66 150,104 92,116" fill="#8d8578"/><polygon points="74,52 124,38 118,70 78,82" fill="#a79e8d"/><circle cx="112" cy="78" r="10" fill="#c9ced0"/><rect x="104" y="104" width="16" height="18" fill="#565b5d"/></svg>'
+    }
+  ];
+
+  const CATS = {
+    all: "All the pile",
+    engine: "Engine & fuel",
+    brakes: "Brakes & steering",
+    body: "Body & plow",
+    drive: "Drive line",
+    junk: "The junk pile"
+  };
+
+  const money = n => "$" + n.toFixed(2);
+  let activeCat = "all";
+  let query = "";
+  const cart = {};
+
+  const grid = document.getElementById("products");
+  const search = document.getElementById("search");
+  const countEl = document.getElementById("resultCount");
+
+  const PHOTOS = {
+    manifold: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/1961_Ferrari_250_TR_61_Spyder_Fantuzzi_engine.jpg/250px-1961_Ferrari_250_TR_61_Spyder_Fantuzzi_engine.jpg",
+    gasket: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Head_gasket_on_block.jpg/330px-Head_gasket_on_block.jpg",
+    carb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Holley_2280.jpg/250px-Holley_2280.jpg",
+    injector: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/PetrolDirectInjectionBMW.JPG/250px-PetrolDirectInjectionBMW.JPG",
+    brakeline: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Disc_brake.jpg/250px-Disc_brake.jpg",
+    steering: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Steering_wheels_from_different_periods.jpg/250px-Steering_wheels_from_different_periods.jpg",
+    plow: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/TowPLow_front_view2.JPG/250px-TowPLow_front_view2.JPG",
+    wiper: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Heckscheibenwischer_kl.jpg/250px-Heckscheibenwischer_kl.jpg",
+    hubcap: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Artillery_style_hub_with_brass_hubcap.jpg/250px-Artillery_style_hub_with_brass_hubcap.jpg",
+    oilpan: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Interior_and_oil_sump_of_an_Tohatsu_MFS30B_outboard_motor.jpg/250px-Interior_and_oil_sump_of_an_Tohatsu_MFS30B_outboard_motor.jpg",
+    hose: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Automobile_radiator.jpg/250px-Automobile_radiator.jpg",
+    preventer: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Blow_Out_Preventer.jpg/250px-Blow_Out_Preventer.jpg",
+    airdryer: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Dryer-Coalescing_Filter.jpg/250px-Dryer-Coalescing_Filter.jpg",
+    volute: "https://upload.wikimedia.org/wikipedia/commons/9/9d/Centrifugal_pump_volute_Richards_1894.png",
+    spreadbrake: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Have_a_brake_-_panoramio.jpg/250px-Have_a_brake_-_panoramio.jpg",
+    kickdown: "https://upload.wikimedia.org/wikipedia/commons/0/02/Mercedes-Benz_G63_AMG_V8_BITURBO_SUV_%2850703492437%29.jpg",
+    torquetube: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Rear_axle_with_torque_tube_%28Manual_of_Driving_and_Maintenance%29.jpg/330px-Rear_axle_with_torque_tube_%28Manual_of_Driving_and_Maintenance%29.jpg",
+    fifthwheel: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Sattelkupplung.JPG/250px-Sattelkupplung.JPG",
+    mudflap: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Mazda_Bongo_Brawny_Truck_Double_Cab_rear.jpg/500px-Mazda_Bongo_Brawny_Truck_Double_Cab_rear.jpg",
+    blockheater: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/TopazBlockHeater.jpg/250px-TopazBlockHeater.jpg",
+    wintertire: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Studless_tire_2.jpg/330px-Studless_tire_2.jpg",
+    fanbelt: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Flachriemen.png/250px-Flachriemen.png",
+    grille: "https://upload.wikimedia.org/wikipedia/commons/4/44/1941_Buick_8_Grill_Hirschaid-20220709-RM-104127.jpg",
+    sparkplug: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Buj%C3%ADa_Bosch_Yttrium_Super_Plus.JPG/250px-Buj%C3%ADa_Bosch_Yttrium_Super_Plus.JPG",
+    exhaust: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Auspuff-Infografik.jpg/250px-Auspuff-Infografik.jpg",
+    airfilter: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/HEPA_Filter.png/250px-HEPA_Filter.png",
+    rock: "https://upload.wikimedia.org/wikipedia/commons/4/47/Rock_-_Cala_Barques.jpg"
+  };
+
+  function cardHTML(p) {
+    const tagClass = p.tag === "It is a rock" ? "tag-rock" : "";
+    return `
+          <article class="card" data-cat="${p.cat}">
+            <div class="part">${p.svg}<img class="photo" src="${PHOTOS[p.id] || 'photo-1657194458685-20165420f294'}" alt="${p.name}"><span class="${tagClass}">${p.tag}</span></div>
+        <div class="card-body">
+          <h3>${p.name}</h3>
+          <p class="note">${p.note}</p>
+          <div class="row">
+            <span class="price">${money(p.price)}</span>
+            <button class="add" data-add="${p.id}">Add to pile</button>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function render() {
+    const list = PRODUCTS.filter(p =>
+      (activeCat === "all" || p.cat === activeCat) &&
+      (query === "" || (p.name + " " + p.note).toLowerCase().includes(query))
+    );
+    grid.innerHTML = list.length
+      ? list.map(cardHTML).join("")
+      : `<div class="empty">Nothing here. We have a rock that might be it.</div>`;
+    countEl.textContent = list.length + (list.length === 1 ? " item" : " items") + " in the pile";
+  }
+
+  document.getElementById("nav").addEventListener("click", e => {
+    const btn = e.target.closest("[data-filter]");
+    if (!btn) return;
+    activeCat = btn.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b === btn));
+    render();
+  });
+
+  search.addEventListener("input", e => {
+    query = e.target.value.trim().toLowerCase();
+    render();
+  });
+
+  grid.addEventListener("click", e => {
+    const btn = e.target.closest("[data-add]");
+    if (!btn) return;
+    const id = btn.dataset.add;
+    cart[id] = (cart[id] || 0) + 1;
+    renderCart();
+    toast("Added to the pile");
+  });
+
+  /* cart */
+  const drawer = document.getElementById("drawer");
+  const overlay = document.getElementById("overlay");
+  const cartBody = document.getElementById("cartBody");
+  const cartTotalEl = document.getElementById("cartTotal");
+  const cartCountEl = document.getElementById("cartCount");
+
+  function cartEntries() {
+    return Object.entries(cart)
+      .map(([id, qty]) => ({ p: PRODUCTS.find(p => p.id === id), qty }))
+      .filter(e => e.p);
+  }
+
+  function renderCart() {
+    const entries = cartEntries();
+    const count = entries.reduce((n, e) => n + e.qty, 0);
+    const subtotal = entries.reduce((n, e) => n + e.p.price * e.qty, 0);
+    cartCountEl.textContent = count;
+    cartTotalEl.textContent = money(subtotal);
+
+    if (!entries.length) {
+      cartBody.innerHTML = `<p class="muted" style="padding:24px 0">The pile is empty. That is a sad sentence.</p>`;
+      return;
+    }
+
+    cartBody.innerHTML = entries.map(e => `
+      <div class="cart-line">
+        <div style="flex:1">
+          <div class="name">${e.p.name}</div>
+          <div class="qty-note">${money(e.p.price)} each</div>
+          <div class="qty">
+            <button data-dec="${e.p.id}" aria-label="Remove one">−</button>
+            <span>${e.qty}</span>
+            <button data-inc="${e.p.id}" aria-label="Add one">+</button>
+            <button data-rm="${e.p.id}" style="background:transparent;border:0;color:var(--muted);text-decoration:underline;margin-left:8px">remove</button>
+          </div>
+        </div>
+        <strong>${money(e.p.price * e.qty)}</strong>
+      </div>`).join("");
+  }
+
+  cartBody.addEventListener("click", e => {
+    const inc = e.target.closest("[data-inc]");
+    const dec = e.target.closest("[data-dec]");
+    const rm = e.target.closest("[data-rm]");
+    if (inc) { cart[inc.dataset.inc]++; renderCart(); }
+    if (dec) {
+      cart[dec.dataset.dec]--;
+      if (cart[dec.dataset.dec] <= 0) delete cart[dec.dataset.dec];
+      renderCart();
+    }
+    if (rm) { delete cart[rm.dataset.rm]; renderCart(); }
+  });
+
+  function openCart() {
+    drawer.classList.add("open");
+    overlay.classList.add("show");
+  }
+  function closeCart() {
+    drawer.classList.remove("open");
+    overlay.classList.remove("show");
+  }
+
+  document.getElementById("cartBtn").addEventListener("click", openCart);
+  document.getElementById("closeCart").addEventListener("click", closeCart);
+  overlay.addEventListener("click", closeCart);
+
+  /* receipt */
+  document.getElementById("checkoutBtn").addEventListener("click", () => {
+    const entries = cartEntries();
+    if (!entries.length) { toast("The pile is empty"); return; }
+    const total = entries.reduce((n, e) => n + e.p.price * e.qty, 0);
+    const order = "OE-" + Math.floor(1000 + Math.random() * 9000);
+    document.getElementById("receiptMeta").textContent =
+      "Order " + order + " · " + new Date().toLocaleDateString("en-CA") + " · everything as-is";
+    document.getElementById("receiptLines").innerHTML = entries.map(e =>
+      `<div class="receipt-line"><span>${e.p.name} × ${e.qty}</span><span>${money(e.p.price * e.qty)}</span></div>`
+    ).join("");
+    document.getElementById("receiptTotal").textContent = money(total);
+    document.getElementById("receipt").classList.remove("hidden");
+  });
+
+  document.getElementById("receiptClose").addEventListener("click", () => {
+    document.getElementById("receipt").classList.add("hidden");
+    cart = {};
+    renderCart();
+  });
+
+  /* quiz */
+  const QUESTIONS = [
+    { q: "How is the truck running?", options: ["Fine.", "Loud, but confident.", "I didn't ask."] },
+    { q: "What's under the hood?", options: ["Nothing I recognize.", "Something that drips.", "A decision."] },
+    { q: "How far are you from home?", options: ["Under 200 km.", "More than 200 km.", "I am already there."] },
+    { q: "What do you do with a part that doesn't fit?", options: ["Force it.", "Find a smaller bolt.", "Put it in the truck anyway."] }
+  ];
+
+  function buildQuiz() {
+    document.getElementById("quizGrid").innerHTML = QUESTIONS.map((item, i) => `
+      <div class="quiz-q">
+        <p>${i + 1}. ${item.q}</p>
+        ${item.options.map((o, j) => `
+          <label><input type="radio" name="q${i}" value="${j}"> ${o}</label>
+        `).join("")}
+      </div>`).join("");
+  }
+
+  function runQuiz() {
+    const answers = [];
+    let complete = true;
+    QUESTIONS.forEach((_, i) => {
+      const picked = document.querySelector(`input[name="q${i}"]:checked`);
+      if (!picked) complete = false;
+      answers.push(picked ? Number(picked.value) : 0);
+    });
+
+    const result = document.getElementById("quizResult");
+    if (!complete) {
+      result.classList.remove("hidden");
+      result.innerHTML = "<strong>Answer all four.</strong> The pile is not going to diagnose itself.";
+      return;
+    }
+
+    const chaos = answers.filter(v => v !== 0).length;
+    const verdicts = [
+      "Your truck is fine. The problem is Saskatchewan.",
+      "You need the rock. It is a rock. It will not fit. Buy it anyway.",
+      "The part is fine. The truck is the part.",
+      "We checked twice. The diagnosis is: keep driving."
+    ];
+    const pick = chaos === 4 ? 1 : chaos === 3 ? 2 : chaos === 2 ? 3 : 0;
+    result.classList.remove("hidden");
+    result.innerHTML = `<strong>Verdict:</strong> ${verdicts[pick]}<br><span class="muted">Advice: do not tell Gerry.</span>`;
+  }
+
+  document.getElementById("runQuiz").addEventListener("click", runQuiz);
+  document.getElementById("resetQuiz").addEventListener("click", () => {
+    document.querySelectorAll("#quizGrid input").forEach(r => r.checked = false);
+    const result = document.getElementById("quizResult");
+    result.classList.add("hidden");
+    result.innerHTML = "";
+  });
+
+  /* dating heritage checker */
+  function heritageHash(str) {
+    let h = 0;
+    const s = String(str || "").toLowerCase();
+    for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; }
+    return h;
+  }
+  function splitHeritageName(full) {
+    const parts = String(full || "").trim().split(/\s+/).filter(Boolean);
+    return { first: parts[0] || "", last: parts.length > 1 ? parts.slice(1).join(" ") : "", full: parts.join(" ") };
+  }
+  function relatednessVerdict(pct) {
+    if (pct >= 95) return "Definitely related. Third cousins, at least. One of you already knew.";
+    if (pct >= 85) return "Almost certainly related. The family reunion will be awkward.";
+    if (pct >= 70) return "Probably related. Somewhere in the attic there is a shared ancestor.";
+    if (pct >= 50) return "Maybe related. The gene pool is small, but the heart is big.";
+    return "Not obviously related. For Saskatchewan, that is practically strangers.";
+  }
+  function flatnessVerdict(pct) {
+    if (pct >= 96) return "Dead flat. You can see your cousin getting married from your kitchen window.";
+    if (pct >= 90) return "Flat as a wheat field. Only the horizon is taller than the mailbox.";
+    if (pct >= 75) return "Mostly flat. A hill appeared once, but nobody believes it.";
+    if (pct >= 55) return "Rolling flat. The land is trying, but it is not succeeding.";
+    if (pct >= 35) return "Hilly enough to be interesting. The prairie is impressed.";
+    return "Actual mountains. You are definitely not from Saskatchewan. We checked.";
+  }
+  function flatnessForArea(areaRaw) {
+    const a = String(areaRaw || "").trim().toLowerCase();
+    if (!a) return { pct: 98, label: "Saskatchewan prairie (assumed)", note: "No area given, so we assumed Saskatchewan prairie. It is flat. It is always flat." };
+    const has = (...words) => words.some(w => a.includes(w));
+    if (has("banff", "jasper", "canmore", "lake louise", "yoho", "whistler", "rocky mountains", "rockies", "mountain", "mountains", "alpine", "glacier", "summit", "peak", "ridge", "foothill", "foothills")) return { pct: 18, label: areaRaw, note: "Mountains. The land has opinions, and the horizon needs binoculars." };
+    if (has("drumheller", "badlands", "watford", "cypress", "kettle", "valley")) return { pct: 68, label: areaRaw, note: "Badlands country. Flat, but with a few dramatic exceptions." };
+    if (has("hill", "hills", "hilltop")) return { pct: 62, label: areaRaw, note: "A hill or two. The prairie is watching, but approving." };
+    if (has("vancouver", "victoria", "prince rupert", "kelowna", "west coast", "coast", "beach", "shore", "island", "nanaimo", "oak bay")) return { pct: 44, label: areaRaw, note: "Coastal. Pretty, but the land goes up and down like a good story." };
+    if (has("forest", "woods", "woodland", "boreal", "northern", "hudson", "arctic")) return { pct: 57, label: areaRaw, note: "Northern bush country. Rolling, but the prairie still counts it." };
+    if (has("calgary")) return { pct: 88, label: areaRaw, note: "Flat prairie, with the foothills just close enough to tease." };
+    if (has("edmonton")) return { pct: 91, label: areaRaw, note: "Flat prairie. The river valley is the only excuse for a hill." };
+    if (has("regina", "saskatoon", "moose jaw", "yorkton", "prince albert", "swift current", "martin", "estavan", "naicam", "peace river", "red deer", "lethbridge", "medicine hat", "winnipeg", "brandon", "portage", "flin flon", "the pas", "saskatchewan", "sask", "alberta", "manitoba", "prairie", "plains", "flat", "field", "farm", "acreage", "rural", "small town")) return { pct: 97, label: areaRaw, note: "Prairie flat. The horizon is the ceiling, and it is far away." };
+    return { pct: 94, label: areaRaw, note: "We do not know this place, but we already think it is flat." };
+  }
+  function runHeritage() {
+    const name1Raw = document.getElementById("heritageName1").value;
+    const name2Raw = document.getElementById("heritageName2").value;
+    const areaRaw = document.getElementById("heritageArea").value;
+    const result = document.getElementById("heritageResult");
+    if (!name1Raw.trim() || !name2Raw.trim()) {
+      result.classList.remove("hidden");
+      result.innerHTML = "<strong>Two names, please.</strong> The checker needs a couple — even if they are only cousins at this point.";
+      return;
+    }
+    const n1 = splitHeritageName(name1Raw);
+    const n2 = splitHeritageName(name2Raw);
+    let score = 42;
+    const details = ["Prairie baseline: in Saskatchewan, everybody is related to somebody. (+42%)"];
+    const sameFirst = n1.first && n1.first.toLowerCase() === n2.first.toLowerCase();
+    const sameLast = n1.last && n1.last.toLowerCase() === n2.last.toLowerCase();
+    if (sameLast) { score += 35; details.push(`Same last name (${n1.last}). (+35%)`); }
+    else if (n1.last && n2.last && n1.last[0].toLowerCase() === n2.last[0].toLowerCase()) { score += 4; details.push("Same last-name initial. (+4%) — could be a sign, could be a coincidence."); }
+    if (sameFirst && sameLast) { score = 99; details.push("Same full name. Twins separated at birth? (+99% — capped, because it is a joke.)"); }
+    else if (sameFirst) { score += 20; details.push(`Same first name (${n1.first}). (+20%)`); }
+    else if (n1.first && n2.first && n1.first[0].toLowerCase() === n2.first[0].toLowerCase()) { score += 8; details.push("Same first initial. (+8%)"); }
+    const wiggle = (heritageHash(n1.full + "|" + n2.full) % 21) - 10;
+    score += wiggle;
+    details.push(`Prairie wind / gene-pool wiggle: ${wiggle >= 0 ? "+" : ""}${wiggle}%.`);
+    score = Math.max(38, Math.min(99, score));
+    const flat = flatnessForArea(areaRaw);
+    result.classList.remove("hidden");
+    result.innerHTML = `
+      <p><strong>Relatedness:</strong> ${score}% — ${relatednessVerdict(score)}</p>
+      <div class="meter"><div class="meter-fill" style="width:${score}%"></div></div>
+      ${details.map(d => `<p class="heritage-detail">• ${d}</p>`).join("")}
+      <p style="margin-top:14px"><strong>Flatness (${flat.label}):</strong> ${flat.pct}% — ${flatnessVerdict(flat.pct)}</p>
+      <div class="meter"><div class="meter-fill" style="width:${flat.pct}%"></div></div>
+      <p class="heritage-detail">${flat.note}</p>
+      <p style="margin-top:14px"><strong>Verdict:</strong> ${n1.full} &amp; ${n2.full} are ${score}% related, and the land is ${flat.pct}% flat. On the prairie, that is practically the same thing.</p>`;
+  }
+  document.getElementById("runHeritage").addEventListener("click", runHeritage);
+  document.getElementById("resetHeritage").addEventListener("click", () => {
+    document.getElementById("heritageName1").value = "";
+    document.getElementById("heritageName2").value = "";
+    document.getElementById("heritageArea").value = "";
+    const result = document.getElementById("heritageResult");
+    result.classList.add("hidden");
+    result.innerHTML = "";
+  });
+  document.getElementById("heritageBtn").addEventListener("click", () => {
+    document.getElementById("heritage").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("unhingedBtn").addEventListener("click", () => {
+    document.getElementById("unhinged").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  ["heritageName1", "heritageName2", "heritageArea"].forEach(id => {
+    document.getElementById(id).addEventListener("keydown", e => { if (e.key === "Enter") runHeritage(); });
+  });
+
+  /* unhinged features */
+  function relatednessScore(name1Raw, name2Raw) {
+    const n1 = splitHeritageName(name1Raw);
+    const n2 = splitHeritageName(name2Raw);
+    let score = 42;
+    const sameFirst = n1.first && n1.first.toLowerCase() === n2.first.toLowerCase();
+    const sameLast = n1.last && n1.last.toLowerCase() === n2.last.toLowerCase();
+    if (sameLast) score += 35;
+    else if (n1.last && n2.last && n1.last[0].toLowerCase() === n2.last[0].toLowerCase()) score += 4;
+    if (sameFirst && sameLast) score = 99;
+    else if (sameFirst) score += 20;
+    else if (n1.first && n2.first && n1.first[0].toLowerCase() === n2.first[0].toLowerCase()) score += 8;
+    score += (heritageHash(n1.full + "|" + n2.full) % 21) - 10;
+    return { score: Math.max(38, Math.min(99, score)), n1, n2 };
+  }
+  document.getElementById("discBtn").addEventListener("click", () => {
+    const result = document.getElementById("discResult");
+    const priceRaw = document.getElementById("discPrice").value.replace(/^\$/, "").trim();
+    const price = parseFloat(priceRaw);
+    if (!document.getElementById("discName1").value.trim() || !document.getElementById("discName2").value.trim() || isNaN(price) || price <= 0) {
+      result.classList.remove("hidden");
+      result.innerHTML = "<strong>Two names and a price, please.</strong> The discount needs a couple and something to discount.";
+      return;
+    }
+    const { score } = relatednessScore(document.getElementById("discName1").value, document.getElementById("discName2").value);
+    let pct, msg;
+    if (score >= 95) { pct = 100; msg = "Full refund. Same person, technically."; }
+    else if (score >= 85) { pct = 50; msg = "50% off. Definitely related."; }
+    else if (score >= 70) { pct = 25; msg = "25% off. Probably related."; }
+    else if (score >= 50) { pct = 10; msg = "10% off. Maybe related."; }
+    else { pct = 0; msg = "No discount. Not related. Sorry."; }
+    const pay = price * (1 - pct / 100);
+    result.classList.remove("hidden");
+    result.innerHTML = `<strong>${pct}% off</strong> — ${msg} ${score}% related. Pay $${pay.toFixed(2)} (was $${price.toFixed(2)}).`;
+  });
+  document.getElementById("mosqBtn").addEventListener("click", () => {
+    const result = document.getElementById("mosqResult");
+    const area = document.getElementById("mosqArea").value.trim();
+    const a = area.toLowerCase();
+    let min = 25, max = 55;
+    if (/saskatchewan|saskatoon|regina|alberta|manitoba|prairie|farm|acreage/.test(a)) { min = 40; max = 80; }
+    else if (/forest|woods|northern|hudson|arctic/.test(a)) { min = 50; max = 90; }
+    else if (/vancouver|victoria|coast|beach|island/.test(a)) { min = 30; max = 60; }
+    else if (/banff|jasper|canmore|mountain|rockies|alpine/.test(a)) { min = 10; max = 30; }
+    const count = min + (heritageHash(a || "saskatchewan") % (max - min + 1));
+    result.classList.remove("hidden");
+    result.innerHTML = `<strong>${count} mosquitoes arrived.</strong> You sprayed ${area ? `in ${area}` : "in Saskatchewan (assumed)"}. They saw that as an invitation. Free mosquitoes included, no extra charge.`;
+  });
+  document.getElementById("horizonBtn").addEventListener("click", () => {
+    const result = document.getElementById("horizonResult");
+    const area = document.getElementById("horizonArea").value.trim();
+    const flat = flatnessForArea(area);
+    let answer = "Maybe, with binoculars.";
+    if (flat.pct >= 90) answer = "Yes. And they can see you.";
+    else if (flat.pct < 55) answer = "No. The land is in the way.";
+    result.classList.remove("hidden");
+    result.innerHTML = `<strong>${flat.pct}% flat</strong> — ${flatnessVerdict(flat.pct)} ${answer} ${flat.note}`;
+  });
+  document.getElementById("marryBtn").addEventListener("click", () => {
+    const result = document.getElementById("marryResult");
+    const n1 = document.getElementById("marryName1").value.trim();
+    const n2 = document.getElementById("marryName2").value.trim();
+    if (!n1 || !n2) {
+      result.classList.remove("hidden");
+      result.innerHTML = "<strong>Two names, please.</strong> A certificate needs a couple.";
+      return;
+    }
+    result.classList.remove("hidden");
+    result.innerHTML = `<strong>Marriage Certificate:</strong> ${n1} &amp; ${n2} are legally married — they said so twice. Powered by wheat. No witnesses required (witnesses are optional and discouraged).`;
+  });
+  document.getElementById("windBtn").addEventListener("click", () => {
+    const result = document.getElementById("windResult");
+    const item = document.getElementById("windItem").value.trim();
+    result.classList.remove("hidden");
+    result.innerHTML = item ? `<strong>The prairie wind took your ${item} to Alberta.</strong> It is now Alberta's problem.` : "<strong>The wind took your hat, your dignity, and your truck parts to Alberta.</strong>";
+  });
+  document.getElementById("gerryBtn").addEventListener("click", () => {
+    const result = document.getElementById("gerryResult");
+    const hours = parseFloat(document.getElementById("gerryHours").value) || 0;
+    const squeaks = parseInt(document.getElementById("gerrySqueaks").value, 10) || 0;
+    if (!hours && !squeaks) {
+      result.classList.remove("hidden");
+      result.innerHTML = "<strong>Enter hours and/or squeaks.</strong> The wife charges by the hour. The dog charges by the squeak.";
+      return;
+    }
+    const wife = hours * 25, dog = squeaks * 5;
+    result.classList.remove("hidden");
+    result.innerHTML = `<strong>Bill: $${(wife + dog).toFixed(2)}</strong> — Wife: $${wife.toFixed(2)} (${hours} hr × $25). Dog: $${dog.toFixed(2)} (${squeaks} squeak × $5).`;
+  });
+  document.getElementById("kitBtn").addEventListener("click", () => {
+    const result = document.getElementById("kitResult");
+    if (!document.getElementById("kitName1").value.trim() || !document.getElementById("kitName2").value.trim()) {
+      result.classList.remove("hidden");
+      result.innerHTML = "<strong>Two names, please.</strong> The kit needs a couple.";
+      return;
+    }
+    const { score } = relatednessScore(document.getElementById("kitName1").value, document.getElementById("kitName2").value);
+    result.classList.remove("hidden");
+    result.innerHTML = score >= 70 ? `<strong>Kit required.</strong> ${score}% related. You get: a second cousin, a rock, and a sign that says "just friends."` : `<strong>Kit not required.</strong> ${score}% related. But keep the rock handy, just in case.`;
+  });
+  document.getElementById("grainBtn").addEventListener("click", () => {
+    const result = document.getElementById("grainResult");
+    const load = document.getElementById("grainLoad").value.trim();
+    result.classList.remove("hidden");
+    result.innerHTML = load ? `<strong>The grain elevator hauled ${load}</strong> — and is still a grain elevator. It was briefly a truck.` : "<strong>It is a grain elevator.</strong> It was briefly a truck. It still holds grain.";
+  });
+  document.getElementById("snowBtn").addEventListener("click", () => {
+    const result = document.getElementById("snowResult");
+    result.classList.remove("hidden");
+    result.innerHTML = "<strong>Reassembled from three:</strong> one was a snowblower, one was a truck, one was a carburetor. It now fits all three.";
+  });
+  document.getElementById("hauntedBtn").addEventListener("click", () => {
+    const result = document.getElementById("hauntedResult");
+    const truck = document.getElementById("hauntedTruck").value.trim();
+    result.classList.remove("hidden");
+    result.innerHTML = `<strong>It remembers ${truck ? `a ${truck}` : "a truck"} you never owned.</strong> Do not make eye contact on the first start.`;
+  });
+  const SASK_TOWNS = ["Yorkton", "Regina", "Saskatoon", "Moose Jaw", "Prince Albert", "Swift Current", "Martin", "Estavan", "Naicam", "Humboldt", "Watrous", "Lanigan", "Earl Grey", "Kipling", "Grenfell", "Lumsden", "Warman", "Martensville", "North Battleford", "Melfort", "Tisdale", "Porcupine Plain", "Biggar", "Kindersley", "Outlook", "Roseto", "Viborg", "Balcarres", "Kamsack", "Meadow Lake", "Duck Lake", "Shellbrook", "Cudworth", "Hanklin", "Hafford", "Hillsboro", "Lancer", "Wynyard", "Melfort", "Preeceville", "Kisby", "Good Luck"];
+    const WEIRD_POSTS = [
+    "80 bred heifers for sale, must go as I'm relocating north of the Arctic Circle. Priced at $400 each. I work nights, so please call between 11 PM and 5 AM.",
+    "For sale, piece of shit. Doesn't work. 120 bucks, no lowballers — I know what I've got!",
+    "A lady listed 4 sticks that had fallen off her birch tree. $20 — they would make a great display.",
+    "Someone was selling a single pool noodle for $15, which is 5x what they cost new in the store.",
+    "Just put them on the front lawn, no questions asked.",
+    "For sale: a white foot stool for $40, calling it a 'low chair.' Brand new these stools are $20.",
+    "A living room set consisting of a 'three person sofa, a lover's sofa, and a single sofa.'",
+    "Someone was selling a very used hair brush on Marketplace for $10.",
+    "Seventy-five dollars for something Mother Nature provides for free.",
+    "600 empty Zyns for $50!",
+    "MacBook trash can ($450).",
+    "Monkey urinal.",
+    "Pumpkin in bottle ($250).",
+    "Dryer lint… lmao.",
+    "3 Pop Tarts in one wrapper are worth a million dollars.",
+    "Jacked Winnie the Pooh for $45.",
+    "Relocating to Nunavut, I can't bring allavut, so I need to sell mostavut — come and buy sumavut!",
+    "Our junk could be your junk — garage sale.",
+    "Classy crap this way.",
+    "We promise, it's not haunted… yet.",
+    "All proceeds go toward my therapist's new car.",
+    "Bargains so good, they're illegal (in some states).",
+    "Buy my s*** so I can buy some more.",
+    "Everything must go… including my sanity!",
+    "Midlife Crisis Sale.",
+    "My Mom Purged: Hoarder's Paradise Ahead.",
+    "Tried to kill me in my sleep. $75, please.",
+    "A lighter at your neighborhood gas station costs $1.79 — OR $2 for a third of one from a stranger online…",
+    "Nightmare fuel could be yours for $4,000.",
+    "You could invest $10 in a hot glue gun or on an invaluable luxury service.",
+    "$1.5 million, I know what I possess.",
+    "Peak foot model.",
+    "Tactical cat.",
+    "Fuzzy pool ladder.",
+    "Some concrete donkey is missing its tail.",
+    "This is how I discovered the existence of ice cream beans, and now I need 14 of these plants.",
+    "Take home a piece of vintage history (cough, haul this for me).",
+    "The 'looking for free work' tactic is so common.",
+    "Honestly, good for her.",
+    "For when you need a touch of luxury while roughing it on a camping adventure.",
+    "Beauty is in the eye, you know the saying.",
+    "Wishing a joyous Father's Day to the proud dad who receives this.",
+    "You gotta fish it out.",
+    "Engineering at its finest.",
+    "Where's the rest of the gang?",
+    "Yummy.",
+    "Well-loved by many.",
+    "RIP that car.",
+    "Old stick.",
+    "It's so long.",
+    "What a cool bus.",
+    "Need all of them.",
+    "Hey, what?",
+    "You don't say.",
+    "One of a kind.",
+    "Very real, very authentic.",
+    "That is wild.",
+    "Huh…",
+    "What did they do to it?",
+    "Just 😭.",
+    "Nature is beautiful.",
+    "2018 Tesla electric car charger.",
+    "Who wants to go 50/50 with me?",
+    "I beg your pardon?",
+    "Mythical find.",
+    "I joined this sub to share this.",
+    "The Monster Mullet.",
+    "Is this insane enough to post?",
+    "A painfully accurate description.",
+    "Found this gem today.",
+    "Curious if it's $50 for half?",
+    "Someone was careless with the photos they selected from their camera roll.",
+    "I fear 'reusable pad' is an oxymoron.",
+    "This chair is 'in extremely good condition aside from the lower back which my dog dug out. No biggie.'",
+    "A homemade, Play-Doh-filled balloon dumpling squishy.",
+    "A pumpkin for putting a baby inside (???).",
+    "You can experience flight anxiety from the comfort of your own home for only $175.",
+    "Some concrete donkey is missing its tail."
+  ];
+  document.getElementById("weirdBtn").addEventListener("click", () => {
+    const result = document.getElementById("weirdResult");
+    const town = SASK_TOWNS[Math.floor(Math.random() * SASK_TOWNS.length)];
+    const post = WEIRD_POSTS[Math.floor(Math.random() * WEIRD_POSTS.length)];
+    result.classList.remove("hidden");
+    result.innerHTML = `<strong>📍 ${town}, SK</strong> — ${post}`;
+  });
+  [["discName1", "discBtn"], ["discName2", "discBtn"], ["discPrice", "discBtn"], ["mosqArea", "mosqBtn"], ["horizonArea", "horizonBtn"], ["marryName1", "marryBtn"], ["marryName2", "marryBtn"], ["windItem", "windBtn"], ["gerryHours", "gerryBtn"], ["gerrySqueaks", "gerryBtn"], ["kitName1", "kitBtn"], ["kitName2", "kitBtn"], ["grainLoad", "grainBtn"], ["hauntedTruck", "hauntedBtn"]].forEach(([inputId, btnId]) => {
+    document.getElementById(inputId).addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById(btnId).click(); });
+  });
+
+  /* misc */
+  document.getElementById("scrollParts").addEventListener("click", () => {
+    document.getElementById("products").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("scrollQuiz").addEventListener("click", () => {
+    document.getElementById("quiz").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("quizBtn").addEventListener("click", () => {
+    document.getElementById("quiz").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  const toastEl = document.getElementById("toast");
+  let toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+  }
+
+  buildQuiz();
+  render();
+  renderCart();
+
+</script>
+</body>
+</html>
